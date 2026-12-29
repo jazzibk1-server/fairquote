@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Cleaning Pricing Calculator and Guide | FairQuote Kits</title>
+<meta name="description" content="Free window cleaning quote calculator. See what a job costs you, what it earns, and the lowest price that hits your profit margin.">
+<link rel="canonical" href="https://jazzibk1-server.github.io/fairquote/window-cleaning/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>F</i>FairQuote Kits</a><nav><a href="../#trades">Trade calculators</a><a href="../app/">Quote and invoice app</a><a href="../#options">Kits and pricing</a></nav></div></header>
+<div class="stripe"></div>
+<main>
+
+<section class="hero trade"><div class="wrap"><div>
+<h1>How to price window cleaning jobs</h1>
+<p class="lede">Window cleaning is priced in small units that add up: panes, screens, tracks. The profit is in counting accurately and charging for the slow ones, such as second-story glass and French panes.</p>
+<div class="actions"><a class="btn" href="#calculator">Use the free calculator</a><a class="btn ghost" href="#kit">See the full kit</a></div>
+</div><svg class="picto" viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="18" width="62" height="84" rx="3" fill="#ffffff" stroke="#1d2125" stroke-width="5"/><path d="M47 18v84M16 60h62" stroke="#1d2125" stroke-width="4"/>
+<path d="M60 62l44 36" stroke="#1d2125" stroke-width="7" stroke-linecap="round"/><path d="M46 70l22-26" stroke="#ffc400" stroke-width="12" stroke-linecap="round"/><path d="M46 70l22-26" stroke="#1d2125" stroke-width="3" stroke-linecap="round" transform="translate(-6 -5)"/>
+<g transform="translate(30 38) scale(.8)"><path class="sparkle" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#ffc400" stroke="#1d2125" stroke-width="1.5"/></g></svg></div></section>
+
+<section class="band" id="calculator"><div class="wrap">
+<h2>Free window cleaning quote calculator</h2>
+<p class="intro">Enter quantities and your own costs. You see what the job brings in, what it costs you, and whether it clears the margin you want.</p>
+<div class="calc">
+<div class="pad">
+<h3>The job</h3>
+<table><thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead><tbody><tr><td>Standard window - outside only</td><td>window</td><td class="n">6.00</td><td class="q n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Standard window - outside only"></td></tr><tr><td>Standard window - inside and outside</td><td>window</td><td class="n">10.00</td><td class="q n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Standard window - inside and outside"></td></tr><tr><td>Large or picture window - inside and outside</td><td>window</td><td class="n">16.00</td><td class="q n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Large or picture window - inside and outside"></td></tr><tr><td>French pane door or window</td><td>each</td><td class="n">22.00</td><td class="q n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: French pane door or window"></td></tr><tr><td>Second story surcharge</td><td>window</td><td class="n">3.00</td><td class="q n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Second story surcharge"></td></tr><tr><td>Screen cleaning</td><td>screen</td><td class="n">3.00</td><td class="q n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Screen cleaning"></td></tr><tr><td>Track and sill detailing</td><td>window</td><td class="n">4.00</td><td class="q n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Track and sill detailing"></td></tr><tr><td>Hard water stain removal</td><td>window</td><td class="n">15.00</td><td class="q n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Hard water stain removal"></td></tr></tbody></table>
+<h3 style="border-top:2px solid var(--ink)">Your costs</h3>
+<div class="costs">
+<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="14" ></label>
+<label>Crew size<input id="crew" type="number" min="0" step="any" value="1" step="1"></label>
+<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="22" ></label>
+<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70" ></label>
+<label>Average driving speed (mph)<input id="mph" type="number" min="0" step="any" value="30" ></label>
+<label>Overhead, % of price<input id="overhead" type="number" min="0" step="any" value="15" ></label>
+<label>Target profit margin, %<input id="target" type="number" min="0" step="any" value="20" ></label>
+<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="120" ></label>
+</div></div>
+<aside class="result" aria-live="polite">
+<div class="label">Price before tax</div><div class="big" id="r-price">0.00</div>
+<dl><dt>Your total cost</dt><dd id="r-cost">0.00</dd><dt>Profit</dt><dd id="r-profit">0.00</dd><dt>Margin</dt><dd id="r-margin">0%</dd></dl>
+<span class="stamp none" id="r-stamp"></span>
+<p id="r-note"></p>
+<p style="margin-top:16px"><a href="../app/" style="color:#fff">Make this a quote or invoice in the app</a></p>
+</aside>
+</div></div></section>
+
+<section class="band white"><div class="wrap guide">
+<div><h2>How to set your prices</h2>
+<p style="margin-top:14px">Window Cleaning is usually priced per pane or per window. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
+<ol><li>Count panes, and count large, French and second-story windows separately from standard ones.</li><li>Time yourself per pane, inside and outside, then check your per-pane price against your hourly cost.</li><li>Charge for screens and tracks as their own lines. They take real time.</li><li>Set a minimum job charge so a six-window house still covers the visit.</li></ol></div>
+<div><h2>Mistakes that cost money</h2><ul><li>Quoting a whole house by eye instead of counting panes.</li><li>Charging ground-floor rates for ladder work.</li><li>Including hard water stain removal in the standard price. It is a different, slower job.</li></ul></div>
+</div></section>
+
+<section class="band dark" id="kit"><div class="wrap">
+<h2>The calculator, as a spreadsheet you own</h2>
+<p class="intro">These are screenshots of the actual file. Yellow cells are yours to fill in; the rest calculates itself.</p>
+<div class="viewer"><div class="tabs" role="tablist" aria-label="Sheets in the kit"><button type="button" role="tab" aria-selected="true" data-src="../img/window-cleaning-quote.webp" data-alt="Window Cleaning kit, Quote sheet">Quote<small>Customer total, with your profit check underneath</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/window-cleaning-pricebook.webp" data-alt="Window Cleaning kit, Price Book sheet">Price Book<small>Your services, with the margin on each</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/window-cleaning-joblog.webp" data-alt="Window Cleaning kit, Job Log sheet">Job Log<small>Real hours and costs for finished jobs</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/window-cleaning-summary.webp" data-alt="Window Cleaning kit, Summary sheet">Summary<small>Revenue, profit and unpaid invoices by month</small></button></div><div class="shot"><img src="../img/window-cleaning-quote.webp" alt="Window Cleaning kit, Quote sheet" width="942" height="768" loading="lazy"></div></div>
+<div class="buy"><div>
+<h3>Window Cleaning Pricing Kit</h3>
+<ul><li>Quote calculator with a profit check on every job</li><li>Price book with 20 service slots</li>
+<li>Job log and monthly summary</li><li>Excel and Google Sheets, pay once</li></ul></div>
+<div><div class="price">$19</div><p class="soon">The download is being set up. Use the free calculator above in the meantime.</p></div></div>
+</div></section>
+
+<section class="band white"><div class="wrap"><h2>Questions</h2><div style="margin-top:26px"><details><summary>What do I need to use a kit?</summary><p>Microsoft Excel or a free Google account. The file has no macros, so it opens without security warnings, and it works in Google Sheets after you upload it to Drive.</p></details><details><summary>Are the prices in the kit the right prices for my area?</summary><p>No. They are example starting points so you can see how the kit works. Rates differ a great deal between towns. You replace them with your own, and the kit shows what each one earns you.</p></details><details><summary>Is this a subscription?</summary><p>No. You pay once and the file is yours to keep and edit.</p></details><details><summary>Will it do my taxes or bookkeeping?</summary><p>No. It prices jobs and tracks what each job earned. It is a calculation tool, not accounting software, and not tax or legal advice.</p></details><details><summary>What is the difference between the kit and the app?</summary><p>The kit is a spreadsheet for one trade, for people who like working in Excel or Google Sheets. The app covers every trade in one place and turns a job into a quote or invoice you can print or save as a PDF.</p></details><details><summary>Can I put my logo on invoices?</summary><p>Yes, in the full app. Upload your logo once and it appears on every quote and invoice. The free app makes the same documents without a logo and with a small FairQuote line at the bottom.</p></details><details><summary>Does the app work on my computer without the internet?</summary><p>Yes. The full app is a single file you keep on your computer and open in any browser, online or not. The free app can also be installed from Chrome or Edge, and then opens in its own window. Your data stays on your device either way.</p></details><details><summary>Is the calculator on this site really free?</summary><p>Yes. It runs in your browser, needs no sign-up, and nothing you type is sent anywhere. The paid kit adds an editable price list, a printable quote, a job log and monthly totals.</p></details></div></div></section>
+<script type="application/json" id="kit-data">{"services": [["Standard window - outside only", "window", 6, 3, 0.15], ["Standard window - inside and outside", "window", 10, 6, 0.25], ["Large or picture window - inside and outside", "window", 16, 9, 0.4], ["French pane door or window", "each", 22, 14, 0.4], ["Second story surcharge", "window", 3, 2, 0], ["Screen cleaning", "screen", 3, 2, 0.1], ["Track and sill detailing", "window", 4, 3, 0.1], ["Hard water stain removal", "window", 15, 10, 1.5]]}</script>
+
+</main>
+<footer><div class="wrap">
+<p><strong style="color:#fff">FairQuote Kits</strong> makes quote calculators and pricing spreadsheets for small service trades.</p>
+<p>Example prices on this site are illustrations, not market rates for your area. Nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>

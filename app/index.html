@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FairQuote Kits app: quotes and invoices</title>
+<meta name="description" content="Price a job, check the profit, and create a quote or invoice. Free, no sign-up, works in your browser.">
+<meta name="theme-color" content="#1d2125">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="bar"><div class="in"><a class="brand" href="../"><i>F</i>FairQuote Kits</a><div class="tabs" id="tabs" role="tablist"></div></div></header>
+<div class="stripe"></div>
+<main>
+<section class="view" id="v-job">
+<h2>Price a job</h2>
+<p class="hint">Pick your trade, add the work, and see what the job earns before you send a quote or an invoice. Everything you type stays in this browser.</p>
+<div class="grid2"><div>
+<div class="card"><div class="fields">
+<label>Trade<select id="trade"></select></label>
+<label>Customer name<input id="customer" autocomplete="off"></label>
+<label>Customer address<input id="caddress" autocomplete="off"></label>
+<label>Round-trip miles<input id="miles" type="number" min="0" step="any"></label>
+</div></div>
+<div class="card">
+<table class="lines"><thead><tr><th>Service</th><th class="n">Qty</th><th>Unit</th><th class="n">Unit price</th><th class="n">Amount</th><th></th></tr></thead><tbody id="lines"></tbody></table>
+<p class="empty" id="no-lines">No lines yet. Add the first piece of work.</p>
+<div class="row"><button class="btn" type="button" id="add-line">Add a line</button><button class="btn line" type="button" id="clear-job">Start a new job</button></div>
+</div></div>
+<aside class="result" aria-live="polite">
+<div style="color:#c9d1d8;font-size:14px">Customer pays</div><div class="big" id="r-total">0.00</div>
+<dl><dt>Price before tax</dt><dd id="r-price"></dd><dt>Tax</dt><dd id="r-tax"></dd><dt>Your total cost</dt><dd id="r-cost"></dd><dt>Profit</dt><dd id="r-profit"></dd><dt>Margin</dt><dd id="r-margin"></dd></dl>
+<span class="stamp none" id="stamp"></span><p id="r-note"></p>
+<div class="row"><button class="btn" type="button" id="mk-quote">Create quote</button><button class="btn" type="button" id="mk-invoice">Create invoice</button></div>
+</aside></div>
+</section>
+
+<section class="view" id="v-book">
+<h2 id="book-title">Price book</h2>
+<p class="hint">Your services for this trade. The example prices are starting points, not market rates for your area; replace them with your own. Minutes and material cost are used for the profit check and never shown to customers.</p>
+<div class="card"><table><thead><tr><th>Service</th><th>Unit</th><th class="n">Price</th><th class="n">Minutes on site</th><th class="n">Material cost</th><th></th></tr></thead><tbody id="book"></tbody></table>
+<div class="row"><button class="btn" type="button" id="add-service">Add a service</button><button class="btn line" type="button" id="reset-book">Reset to examples</button></div></div>
+</section>
+
+<section class="view" id="v-biz">
+<h2>My business</h2>
+<p class="hint">These details appear on your quotes and invoices.</p>
+<div class="card"><div class="fields">
+<label>Business name<input id="b-name" autocomplete="organization"></label>
+<label>Phone<input id="b-phone" autocomplete="tel"></label>
+<label>Email<input id="b-email" type="email" autocomplete="email"></label>
+<label>Currency symbol<input id="b-currency" maxlength="4"></label>
+</div>
+<div class="fields" style="margin-top:12px">
+<label>Address<textarea id="b-address" rows="2"></textarea></label>
+<label>Payment terms and notes<textarea id="b-terms" rows="2"></textarea></label>
+</div>
+<h3 style="font-size:22px;margin:18px 0 8px">Logo</h3><div class="logo-box" id="logo-box"></div></div>
+<h2 style="margin-top:26px">My costs</h2>
+<p class="hint">Used for the profit check. Customers never see these.</p>
+<div class="card"><div class="fields">
+<label>Labor cost per person, per hour<input id="b-wage" type="number" min="0" step="any"></label>
+<label>Usual crew size<input id="b-crew" type="number" min="1" step="1"></label>
+<label>Vehicle cost per mile<input id="b-permile" type="number" min="0" step="any"></label>
+<label>Average driving speed (mph)<input id="b-mph" type="number" min="1" step="any"></label>
+<label>Overhead, % of price<input id="b-overhead" type="number" min="0" max="90" step="any"></label>
+<label>Target profit margin, %<input id="b-target" type="number" min="0" max="90" step="any"></label>
+<label>Sales tax, %<input id="b-tax" type="number" min="0" max="50" step="any"></label>
+<label>Minimum job charge<input id="b-minimum" type="number" min="0" step="any"></label>
+</div></div>
+</section>
+
+<section class="view" id="v-saved">
+<h2>Saved quotes and invoices</h2>
+<p class="hint" id="unpaid"></p>
+<div class="card" id="saved-list"></div>
+<div class="row"><button class="btn line" type="button" id="export">Download a backup</button>
+<label class="btn line" style="color:var(--ink);cursor:pointer">Restore a backup<input id="import" type="file" accept="application/json" hidden></label></div>
+</section>
+
+<section class="view" id="v-doc">
+<div class="toolbar"><button class="btn" type="button" id="doc-print">Print or save as PDF</button><button class="btn line" type="button" id="doc-convert">Turn into an invoice</button>
+<button class="btn line" type="button" id="doc-paid"></button><button class="btn line" type="button" id="doc-back">Back to the job</button></div>
+<div class="sheet" id="sheet"></div>
+</section>
+</main>
+
+<script>window.FQ_TRADES=[{"slug": "junk-removal", "name": "Junk Removal", "crew": 2, "wage": 22, "minimum": 125, "miles": 24, "services": [["Minimum load (1/8 truck)", "load", 125, 30, 20], ["1/4 truck load", "load", 225, 45, 40], ["1/2 truck load", "load", 400, 75, 80], ["3/4 truck load", "load", 575, 105, 120], ["Full truck load", "load", 750, 135, 160], ["Single item - mattress or box spring", "item", 90, 15, 25], ["Single item - appliance with refrigerant", "item", 110, 20, 30], ["Stairs or long carry surcharge", "flight", 25, 10, 0]]}, {"slug": "holiday-light-installation", "name": "Holiday Light Installation", "crew": 2, "wage": 24, "minimum": 300, "miles": 18, "services": [["Roofline lights - first story", "ft", 6.0, 1.5, 1.25], ["Roofline lights - second story", "ft", 8.0, 2.5, 1.25], ["Ground stake or pathway lights", "ft", 5.0, 1.0, 1.0], ["Tree trunk wrap", "tree", 85, 30, 18], ["Shrub or bush lighting", "bush", 30, 8, 7], ["Wreath or garland, lit", "each", 65, 10, 30], ["Timer and power setup", "each", 35, 10, 15], ["Takedown and storage", "job", 120, 60, 5]]}, {"slug": "pet-waste-removal", "name": "Pet Waste Removal", "crew": 1, "wage": 20, "minimum": 15, "miles": 6, "services": [["Weekly visit - 1 dog", "visit", 18, 10, 0.5], ["Weekly visit - 2 dogs", "visit", 22, 12, 0.5], ["Each additional dog", "visit", 4, 3, 0], ["Twice-weekly visit", "visit", 15, 8, 0.5], ["Every-other-week visit", "visit", 30, 18, 0.75], ["One-time or first cleanup", "30 min", 45, 30, 2], ["Deodorizer treatment", "visit", 12, 5, 3], ["Large yard surcharge (over 1/4 acre)", "visit", 6, 5, 0]]}, {"slug": "trash-bin-cleaning", "name": "Trash Bin Cleaning", "crew": 1, "wage": 20, "minimum": 25, "miles": 4, "services": [["One-time clean - first bin", "bin", 30, 6, 1.5], ["Additional bin, same stop", "bin", 12, 4, 1.0], ["Monthly plan visit - first bin", "visit", 15, 5, 1.5], ["Every-other-month plan visit - first bin", "visit", 18, 5, 1.5], ["Quarterly plan visit - first bin", "visit", 22, 6, 1.5], ["Deodorize and sanitize add-on", "bin", 5, 1, 1.0], ["Commercial dumpster", "each", 95, 30, 6], ["Dumpster pad pressure wash", "each", 75, 30, 4]]}, {"slug": "headstone-cleaning", "name": "Headstone Cleaning", "crew": 1, "wage": 22, "minimum": 45, "miles": 30, "services": [["Small flat marker", "stone", 45, 30, 4], ["Large flat or companion marker", "stone", 70, 45, 6], ["Upright headstone - standard", "stone", 100, 60, 8], ["Large upright or monument", "stone", 175, 105, 14], ["Heavy growth surcharge (lichen, moss)", "stone", 30, 20, 5], ["Plot edging and trimming", "plot", 25, 20, 1], ["Flower placement", "visit", 30, 10, 15], ["Annual care plan (4 visits)", "plan", 280, 160, 20], ["Before and after photo report", "each", 10, 5, 0]]}, {"slug": "pressure-washing", "name": "Pressure Washing", "crew": 1, "wage": 24, "minimum": 150, "miles": 20, "services": [["Driveway - two car", "each", 220, 75, 10], ["House wash - one story", "each", 320, 120, 22], ["House wash - two story", "each", 480, 180, 30], ["Roof soft wash", "each", 550, 210, 45], ["Deck or patio", "each", 180, 75, 10], ["Fence, per linear foot", "ft", 1.5, 0.6, 0.08], ["Sidewalk or flatwork, per sq ft", "sq ft", 0.25, 0.08, 0.01], ["Gutter brightening", "each", 90, 40, 8]]}, {"slug": "lawn-care", "name": "Lawn Care", "crew": 1, "wage": 20, "minimum": 40, "miles": 8, "services": [["Mow, trim and blow - small lawn", "visit", 45, 30, 2], ["Mow, trim and blow - medium lawn", "visit", 60, 45, 3], ["Mow, trim and blow - large lawn", "visit", 85, 70, 5], ["Edging beds and walkways", "visit", 20, 15, 0.5], ["Hedge or shrub trimming", "hour", 60, 60, 2], ["Leaf cleanup", "hour", 55, 60, 3], ["Fertilizer application", "each", 70, 25, 22], ["Overgrown first cut surcharge", "visit", 30, 25, 2]]}, {"slug": "house-cleaning", "name": "House Cleaning", "crew": 1, "wage": 20, "minimum": 100, "miles": 10, "services": [["Standard clean - up to 2 bedrooms", "visit", 140, 150, 6], ["Standard clean - 3 bedrooms", "visit", 180, 195, 8], ["Standard clean - 4 or more bedrooms", "visit", 220, 240, 10], ["Deep clean surcharge", "visit", 110, 120, 6], ["Move-out clean - 3 bedrooms", "visit", 320, 330, 14], ["Inside oven", "each", 35, 30, 3], ["Inside fridge", "each", 35, 25, 2], ["Interior windows", "window", 6, 5, 0.25]]}, {"slug": "mobile-car-detailing", "name": "Mobile Car Detailing", "crew": 1, "wage": 22, "minimum": 80, "miles": 16, "services": [["Exterior wash and wax - car", "vehicle", 80, 60, 6], ["Interior detail - car", "vehicle", 110, 90, 7], ["Full detail - car", "vehicle", 180, 150, 12], ["Full detail - SUV or truck", "vehicle", 230, 195, 15], ["Full detail - van or 3-row SUV", "vehicle", 270, 230, 18], ["Pet hair or heavy soil surcharge", "vehicle", 40, 35, 2], ["Engine bay clean", "vehicle", 45, 30, 4], ["Headlight restoration", "pair", 60, 35, 8]]}, {"slug": "window-cleaning", "name": "Window Cleaning", "crew": 1, "wage": 22, "minimum": 120, "miles": 14, "services": [["Standard window - outside only", "window", 6, 3, 0.15], ["Standard window - inside and outside", "window", 10, 6, 0.25], ["Large or picture window - inside and outside", "window", 16, 9, 0.4], ["French pane door or window", "each", 22, 14, 0.4], ["Second story surcharge", "window", 3, 2, 0], ["Screen cleaning", "screen", 3, 2, 0.1], ["Track and sill detailing", "window", 4, 3, 0.1], ["Hard water stain removal", "window", 15, 10, 1.5]]}];window.FQ_EDITION='free';window.FQ_BUY="";window.FQ_SW='sw.js';</script><script src="appmain.js"></script>
+</body>
+</html>

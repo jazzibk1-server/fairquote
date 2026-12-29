@@ -128,6 +128,24 @@ input[type=number]:focus{border-color:var(--ink);outline:0}
 .buy ul{margin:10px 0 0;padding-left:20px}
 .buy .soon{font-weight:600;max-width:26ch}
 
+/* app + options */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.shot.plain{box-shadow:0 14px 44px rgba(0,0,0,.18);border:2px solid var(--ink);padding:0;overflow:hidden;max-height:520px}
+.ticks{list-style:none;padding:0;margin:0 0 26px}
+.ticks li{padding-left:30px;position:relative;margin-bottom:9px;max-width:52ch}
+.ticks li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:4px solid var(--ok);border-bottom:4px solid var(--ok);transform:rotate(-45deg)}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.options li{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.options li.pick{background:var(--hiviz)}
+.options .cost{font:700 50px/1 var(--display)}
+.options .cost small{font:500 15px var(--body);color:var(--soft)}
+.options li.pick .cost small{color:var(--ink)}
+.options p{font-size:16px;margin:0;flex:1}
+.options .soon{flex:0;font-size:14px;font-weight:600}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);align-self:flex-start}
+.btn.line:hover{background:var(--ink);color:#fff}
+.options li.pick .btn{background:var(--asphalt);color:#fff;align-self:flex-start}
+
 /* faq */
 details{border-top:2px solid var(--ink);padding:16px 0}
 details:last-of-type{border-bottom:2px solid var(--ink)}
@@ -155,7 +173,7 @@ footer a{color:#fff}
 @keyframes hit{from{transform:rotate(-9deg) scale(2.2);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
 
 @media (max-width:900px){
-  .hero .wrap,.calc,.guide,.viewer{grid-template-columns:1fr}
+  .hero .wrap,.calc,.guide,.viewer,.split,.options{grid-template-columns:1fr}
   .hero.trade .wrap{grid-template-columns:1fr}
   .hero.trade .picto{width:120px;height:120px;order:-1}
   .ticket{margin:0 auto;transform:rotate(-1deg)}

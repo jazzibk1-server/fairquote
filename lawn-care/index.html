@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lawn Care Pricing Calculator and Guide | FairQuote Kits</title>
+<meta name="description" content="Free lawn care quote calculator. See what a job costs you, what it earns, and the lowest price that hits your profit margin.">
+<link rel="canonical" href="https://jazzibk1-server.github.io/fairquote/lawn-care/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>F</i>FairQuote Kits</a><nav><a href="../#trades">Trade calculators</a><a href="../app/">Quote and invoice app</a><a href="../#options">Kits and pricing</a></nav></div></header>
+<div class="stripe"></div>
+<main>
+
+<section class="hero trade"><div class="wrap"><div>
+<h1>How to price lawn care jobs</h1>
+<p class="lede">Mowing is a route business with thin margins per stop. Whether a lawn pays depends less on the price than on how long it really takes and how far it is from the lawn before it.</p>
+<div class="actions"><a class="btn" href="#calculator">Use the free calculator</a><a class="btn ghost" href="#kit">See the full kit</a></div>
+</div><svg class="picto" viewBox="0 0 120 120" aria-hidden="true"><path d="M86 66l20-40" stroke="#1d2125" stroke-width="5" stroke-linecap="round"/><path d="M100 24h14" stroke="#1d2125" stroke-width="6" stroke-linecap="round"/>
+<path d="M24 60h50l14 14v14H24z" fill="#ffc400" stroke="#1d2125" stroke-width="4" stroke-linejoin="round"/><rect x="38" y="48" width="22" height="12" rx="2" fill="#1d2125"/>
+<circle cx="38" cy="92" r="10" fill="#1d2125"/><circle cx="78" cy="92" r="10" fill="#1d2125"/><circle cx="38" cy="92" r="3" fill="#ffffff"/><circle cx="78" cy="92" r="3" fill="#ffffff"/>
+<path d="M6 104l3-12 3 12M14 104l3-9 3 9M98 104l3-12 3 12M108 104l3-9 3 9" stroke="#1d2125" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></div></section>
+
+<section class="band" id="calculator"><div class="wrap">
+<h2>Free lawn care quote calculator</h2>
+<p class="intro">Enter quantities and your own costs. You see what the job brings in, what it costs you, and whether it clears the margin you want.</p>
+<div class="calc">
+<div class="pad">
+<h3>The job</h3>
+<table><thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead><tbody><tr><td>Mow, trim and blow - small lawn</td><td>visit</td><td class="n">45.00</td><td class="q n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Mow, trim and blow - small lawn"></td></tr><tr><td>Mow, trim and blow - medium lawn</td><td>visit</td><td class="n">60.00</td><td class="q n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Mow, trim and blow - medium lawn"></td></tr><tr><td>Mow, trim and blow - large lawn</td><td>visit</td><td class="n">85.00</td><td class="q n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Mow, trim and blow - large lawn"></td></tr><tr><td>Edging beds and walkways</td><td>visit</td><td class="n">20.00</td><td class="q n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Edging beds and walkways"></td></tr><tr><td>Hedge or shrub trimming</td><td>hour</td><td class="n">60.00</td><td class="q n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Hedge or shrub trimming"></td></tr><tr><td>Leaf cleanup</td><td>hour</td><td class="n">55.00</td><td class="q n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Leaf cleanup"></td></tr><tr><td>Fertilizer application</td><td>each</td><td class="n">70.00</td><td class="q n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Fertilizer application"></td></tr><tr><td>Overgrown first cut surcharge</td><td>visit</td><td class="n">30.00</td><td class="q n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Overgrown first cut surcharge"></td></tr></tbody></table>
+<h3 style="border-top:2px solid var(--ink)">Your costs</h3>
+<div class="costs">
+<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="8" ></label>
+<label>Crew size<input id="crew" type="number" min="0" step="any" value="1" step="1"></label>
+<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="20" ></label>
+<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70" ></label>
+<label>Average driving speed (mph)<input id="mph" type="number" min="0" step="any" value="30" ></label>
+<label>Overhead, % of price<input id="overhead" type="number" min="0" step="any" value="15" ></label>
+<label>Target profit margin, %<input id="target" type="number" min="0" step="any" value="20" ></label>
+<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="40" ></label>
+</div></div>
+<aside class="result" aria-live="polite">
+<div class="label">Price before tax</div><div class="big" id="r-price">0.00</div>
+<dl><dt>Your total cost</dt><dd id="r-cost">0.00</dd><dt>Profit</dt><dd id="r-profit">0.00</dd><dt>Margin</dt><dd id="r-margin">0%</dd></dl>
+<span class="stamp none" id="r-stamp"></span>
+<p id="r-note"></p>
+<p style="margin-top:16px"><a href="../app/" style="color:#fff">Make this a quote or invoice in the app</a></p>
+</aside>
+</div></div></section>
+
+<section class="band white"><div class="wrap guide">
+<div><h2>How to set your prices</h2>
+<p style="margin-top:14px">Lawn Care is usually priced per visit, by lawn size. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
+<ol><li>Time your lawns by size class, gate to gate, including trimming and blowing.</li><li>Price small, medium and large lawns separately instead of one flat rate.</li><li>Add the drive between stops to each visit. A tight route is where the profit comes from.</li><li>Charge extra for the first cut on an overgrown lawn. It can take twice as long.</li></ol></div>
+<div><h2>Mistakes that cost money</h2><ul><li>Matching the cheapest competitor without knowing your own cost per hour.</li><li>Forgetting fuel, blades, line and mower repairs when you set a per-visit price.</li><li>Taking one lawn far off your route at the normal price.</li></ul></div>
+</div></section>
+
+<section class="band dark" id="kit"><div class="wrap">
+<h2>The calculator, as a spreadsheet you own</h2>
+<p class="intro">These are screenshots of the actual file. Yellow cells are yours to fill in; the rest calculates itself.</p>
+<div class="viewer"><div class="tabs" role="tablist" aria-label="Sheets in the kit"><button type="button" role="tab" aria-selected="true" data-src="../img/lawn-care-quote.webp" data-alt="Lawn Care kit, Quote sheet">Quote<small>Customer total, with your profit check underneath</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/lawn-care-pricebook.webp" data-alt="Lawn Care kit, Price Book sheet">Price Book<small>Your services, with the margin on each</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/lawn-care-joblog.webp" data-alt="Lawn Care kit, Job Log sheet">Job Log<small>Real hours and costs for finished jobs</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/lawn-care-summary.webp" data-alt="Lawn Care kit, Summary sheet">Summary<small>Revenue, profit and unpaid invoices by month</small></button></div><div class="shot"><img src="../img/lawn-care-quote.webp" alt="Lawn Care kit, Quote sheet" width="942" height="768" loading="lazy"></div></div>
+<div class="buy"><div>
+<h3>Lawn Care Pricing Kit</h3>
+<ul><li>Quote calculator with a profit check on every job</li><li>Price book with 20 service slots</li>
+<li>Job log and monthly summary</li><li>Excel and Google Sheets, pay once</li></ul></div>
+<div><div class="price">$19</div><p class="soon">The download is being set up. Use the free calculator above in the meantime.</p></div></div>
+</div></section>
+
+<section class="band white"><div class="wrap"><h2>Questions</h2><div style="margin-top:26px"><details><summary>What do I need to use a kit?</summary><p>Microsoft Excel or a free Google account. The file has no macros, so it opens without security warnings, and it works in Google Sheets after you upload it to Drive.</p></details><details><summary>Are the prices in the kit the right prices for my area?</summary><p>No. They are example starting points so you can see how the kit works. Rates differ a great deal between towns. You replace them with your own, and the kit shows what each one earns you.</p></details><details><summary>Is this a subscription?</summary><p>No. You pay once and the file is yours to keep and edit.</p></details><details><summary>Will it do my taxes or bookkeeping?</summary><p>No. It prices jobs and tracks what each job earned. It is a calculation tool, not accounting software, and not tax or legal advice.</p></details><details><summary>What is the difference between the kit and the app?</summary><p>The kit is a spreadsheet for one trade, for people who like working in Excel or Google Sheets. The app covers every trade in one place and turns a job into a quote or invoice you can print or save as a PDF.</p></details><details><summary>Can I put my logo on invoices?</summary><p>Yes, in the full app. Upload your logo once and it appears on every quote and invoice. The free app makes the same documents without a logo and with a small FairQuote line at the bottom.</p></details><details><summary>Does the app work on my computer without the internet?</summary><p>Yes. The full app is a single file you keep on your computer and open in any browser, online or not. The free app can also be installed from Chrome or Edge, and then opens in its own window. Your data stays on your device either way.</p></details><details><summary>Is the calculator on this site really free?</summary><p>Yes. It runs in your browser, needs no sign-up, and nothing you type is sent anywhere. The paid kit adds an editable price list, a printable quote, a job log and monthly totals.</p></details></div></div></section>
+<script type="application/json" id="kit-data">{"services": [["Mow, trim and blow - small lawn", "visit", 45, 30, 2], ["Mow, trim and blow - medium lawn", "visit", 60, 45, 3], ["Mow, trim and blow - large lawn", "visit", 85, 70, 5], ["Edging beds and walkways", "visit", 20, 15, 0.5], ["Hedge or shrub trimming", "hour", 60, 60, 2], ["Leaf cleanup", "hour", 55, 60, 3], ["Fertilizer application", "each", 70, 25, 22], ["Overgrown first cut surcharge", "visit", 30, 25, 2]]}</script>
+
+</main>
+<footer><div class="wrap">
+<p><strong style="color:#fff">FairQuote Kits</strong> makes quote calculators and pricing spreadsheets for small service trades.</p>
+<p>Example prices on this site are illustrations, not market rates for your area. Nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
