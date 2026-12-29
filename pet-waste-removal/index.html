@@ -6,56 +6,75 @@
 <title>Pet Waste Removal Pricing Calculator and Guide | FairQuote Kits</title>
 <meta name="description" content="Free pet waste removal quote calculator. See what a job costs you, what it earns, and the lowest price that hits your profit margin.">
 <link rel="canonical" href="https://jazzibk1-server.github.io/fairquote/pet-waste-removal/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="../">FairQuote Kits</a><nav><a href="../junk-removal/">Junk Removal</a><a href="../holiday-light-installation/">Holiday Light Installation</a><a href="../pet-waste-removal/">Pet Waste Removal</a><a href="../trash-bin-cleaning/">Trash Bin Cleaning</a><a href="../headstone-cleaning/">Headstone Cleaning</a></nav></header>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>F</i>FairQuote Kits</a><nav aria-label="Trades"><a href="../junk-removal/">Junk Removal</a><a href="../holiday-light-installation/">Holiday Light Installation</a><a href="../pet-waste-removal/" aria-current=page>Pet Waste Removal</a><a href="../trash-bin-cleaning/">Trash Bin Cleaning</a><a href="../headstone-cleaning/">Headstone Cleaning</a></nav></div></header>
+<div class="stripe"></div>
 <main>
 
+<section class="hero trade"><div class="wrap"><div>
 <h1>How to price pet waste removal jobs</h1>
 <p class="lede">A scooping route makes money on density. The visit itself takes ten minutes; the drive between yards is what decides whether you clear a good hourly rate or barely cover fuel.</p>
+<div class="actions"><a class="btn" href="#calculator">Use the free calculator</a><a class="btn ghost" href="#kit">See the full kit</a></div>
+</div><svg class="picto" viewBox="0 0 120 120" aria-hidden="true"><g fill="#1d2125"><ellipse cx="34" cy="44" rx="9" ry="12"/><ellipse cx="54" cy="32" rx="9" ry="12"/><ellipse cx="76" cy="36" rx="9" ry="12"/><ellipse cx="92" cy="54" rx="8" ry="11"/>
+<path d="M60 56c-16 0-28 16-26 30 2 12 14 12 24 9 10 3 22 3 26-8 4-14-8-31-24-31z"/></g>
+<path d="M22 96h76" stroke="#ffc400" stroke-width="8" stroke-linecap="round"/></svg></div></section>
 
+<section class="band" id="calculator"><div class="wrap">
 <h2>Free pet waste removal quote calculator</h2>
-<p>Enter quantities and your own costs. The calculator shows what the job brings in, what it costs you, and whether it clears the margin you want. The prices in the table are examples; the full kit lets you change them.</p>
-<div class="card">
-<div class="tablewrap"><table>
-<thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead>
-<tbody><tr><td>Weekly visit - 1 dog</td><td>visit</td><td class="n">18.00</td><td class="n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Weekly visit - 1 dog"></td></tr><tr><td>Weekly visit - 2 dogs</td><td>visit</td><td class="n">22.00</td><td class="n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Weekly visit - 2 dogs"></td></tr><tr><td>Each additional dog</td><td>visit</td><td class="n">4.00</td><td class="n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Each additional dog"></td></tr><tr><td>Twice-weekly visit</td><td>visit</td><td class="n">15.00</td><td class="n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Twice-weekly visit"></td></tr><tr><td>Every-other-week visit</td><td>visit</td><td class="n">30.00</td><td class="n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Every-other-week visit"></td></tr><tr><td>One-time or first cleanup</td><td>30 min</td><td class="n">45.00</td><td class="n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: One-time or first cleanup"></td></tr><tr><td>Deodorizer treatment</td><td>visit</td><td class="n">12.00</td><td class="n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Deodorizer treatment"></td></tr><tr><td>Large yard surcharge (over 1/4 acre)</td><td>visit</td><td class="n">6.00</td><td class="n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Large yard surcharge (over 1/4 acre)"></td></tr></tbody></table></div>
-<div class="fields">
-<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="6"></label>
-<label>Crew size<input id="crew" type="number" min="1" step="1" value="1"></label>
-<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="20"></label>
-<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70"></label>
-<label>Average driving speed (mph)<input id="mph" type="number" min="1" step="any" value="30"></label>
-<label>Overhead, % of price<input id="overhead" type="number" min="0" max="90" step="any" value="15"></label>
-<label>Target profit margin, %<input id="target" type="number" min="0" max="90" step="any" value="20"></label>
-<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="15"></label>
-</div>
-<div class="result">
-<div><small>Price before tax</small><b id="r-price">0.00</b></div>
-<div><small>Your total cost</small><b id="r-cost">0.00</b></div>
-<div><small>Profit</small><b id="r-profit">0.00</b></div>
-<div><small>Margin</small><b id="r-margin">0%</b></div>
-</div>
-<p id="verdict" role="status"></p>
-</div>
+<p class="intro">Enter quantities and your own costs. You see what the job brings in, what it costs you, and whether it clears the margin you want.</p>
+<div class="calc">
+<div class="pad">
+<h3>The job</h3>
+<table><thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead><tbody><tr><td>Weekly visit - 1 dog</td><td>visit</td><td class="n">18.00</td><td class="q n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Weekly visit - 1 dog"></td></tr><tr><td>Weekly visit - 2 dogs</td><td>visit</td><td class="n">22.00</td><td class="q n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Weekly visit - 2 dogs"></td></tr><tr><td>Each additional dog</td><td>visit</td><td class="n">4.00</td><td class="q n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Each additional dog"></td></tr><tr><td>Twice-weekly visit</td><td>visit</td><td class="n">15.00</td><td class="q n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Twice-weekly visit"></td></tr><tr><td>Every-other-week visit</td><td>visit</td><td class="n">30.00</td><td class="q n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Every-other-week visit"></td></tr><tr><td>One-time or first cleanup</td><td>30 min</td><td class="n">45.00</td><td class="q n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: One-time or first cleanup"></td></tr><tr><td>Deodorizer treatment</td><td>visit</td><td class="n">12.00</td><td class="q n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Deodorizer treatment"></td></tr><tr><td>Large yard surcharge (over 1/4 acre)</td><td>visit</td><td class="n">6.00</td><td class="q n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Large yard surcharge (over 1/4 acre)"></td></tr></tbody></table>
+<h3 style="border-top:2px solid var(--ink)">Your costs</h3>
+<div class="costs">
+<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="6" ></label>
+<label>Crew size<input id="crew" type="number" min="0" step="any" value="1" step="1"></label>
+<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="20" ></label>
+<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70" ></label>
+<label>Average driving speed (mph)<input id="mph" type="number" min="0" step="any" value="30" ></label>
+<label>Overhead, % of price<input id="overhead" type="number" min="0" step="any" value="15" ></label>
+<label>Target profit margin, %<input id="target" type="number" min="0" step="any" value="20" ></label>
+<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="15" ></label>
+</div></div>
+<aside class="result" aria-live="polite">
+<div class="label">Price before tax</div><div class="big" id="r-price">0.00</div>
+<dl><dt>Your total cost</dt><dd id="r-cost">0.00</dd><dt>Profit</dt><dd id="r-profit">0.00</dd><dt>Margin</dt><dd id="r-margin">0%</dd></dl>
+<span class="stamp none" id="r-stamp"></span>
+<p id="r-note"></p>
+</aside>
+</div></div></section>
 
-<h2>How to set your prices</h2>
-<p>Pet Waste Removal is usually priced per visit on a recurring route. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
-<ol><li>Time ten real visits, gate to gate, and use the average, not your best day.</li><li>Count drive time between stops as part of each visit. On a loose route it can be longer than the scooping.</li><li>Price by number of dogs and visit frequency. Less frequent visits take longer each, so they cost more per visit.</li><li>Charge the first cleanup by the half hour. A yard that has waited all winter is a different job.</li></ol>
+<section class="band white"><div class="wrap guide">
+<div><h2>How to set your prices</h2>
+<p style="margin-top:14px">Pet Waste Removal is usually priced per visit on a recurring route. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
+<ol><li>Time ten real visits, gate to gate, and use the average, not your best day.</li><li>Count drive time between stops as part of each visit. On a loose route it can be longer than the scooping.</li><li>Price by number of dogs and visit frequency. Less frequent visits take longer each, so they cost more per visit.</li><li>Charge the first cleanup by the half hour. A yard that has waited all winter is a different job.</li></ol></div>
+<div><h2>Mistakes that cost money</h2><ul><li>Taking a customer 20 minutes off your route at the standard price.</li><li>Charging every-other-week customers half the weekly rate for a visit that takes twice as long.</li><li>Paying disposal fees you never built into the price.</li></ul></div>
+</div></section>
 
-<h2>Mistakes that cost money</h2>
-<ul><li>Taking a customer 20 minutes off your route at the standard price.</li><li>Charging every-other-week customers half the weekly rate for a visit that takes twice as long.</li><li>Paying disposal fees you never built into the price.</li></ul>
+<section class="band dark" id="kit"><div class="wrap">
+<h2>The calculator, as a spreadsheet you own</h2>
+<p class="intro">These are screenshots of the actual file. Yellow cells are yours to fill in; the rest calculates itself.</p>
+<div class="viewer"><div class="tabs" role="tablist" aria-label="Sheets in the kit"><button type="button" role="tab" aria-selected="true" data-src="../img/pet-waste-removal-quote.webp" data-alt="Pet Waste Removal kit, Quote sheet">Quote<small>Customer total, with your profit check underneath</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/pet-waste-removal-pricebook.webp" data-alt="Pet Waste Removal kit, Price Book sheet">Price Book<small>Your services, with the margin on each</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/pet-waste-removal-joblog.webp" data-alt="Pet Waste Removal kit, Job Log sheet">Job Log<small>Real hours and costs for finished jobs</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/pet-waste-removal-summary.webp" data-alt="Pet Waste Removal kit, Summary sheet">Summary<small>Revenue, profit and unpaid invoices by month</small></button></div><div class="shot"><img src="../img/pet-waste-removal-quote.webp" alt="Pet Waste Removal kit, Quote sheet" width="942" height="768" loading="lazy"></div></div>
+<div class="buy"><div>
+<h3>Pet Waste Removal Pricing Kit</h3>
+<ul><li>Quote calculator with a profit check on every job</li><li>Price book with 20 service slots</li>
+<li>Job log and monthly summary</li><li>Excel and Google Sheets, pay once</li></ul></div>
+<div><div class="price">$19</div><p class="soon">The download is being set up. Use the free calculator above in the meantime.</p></div></div>
+</div></section>
 
-<h2>The Pet Waste Removal Pricing Kit</h2>
-<p>The kit is the calculator above as a spreadsheet you own. It adds an editable price book with a margin check on every service, a printable customer quote, a job log for real hours and costs, and a monthly summary of revenue, profit and unpaid invoices.</p>
-<p class="note">The downloadable kit is being prepared and will be linked here.</p>
+<section class="band white"><div class="wrap"><h2>Questions</h2><div style="margin-top:26px"><details><summary>What do I need to use a kit?</summary><p>Microsoft Excel or a free Google account. The file has no macros, so it opens without security warnings, and it works in Google Sheets after you upload it to Drive.</p></details><details><summary>Are the prices in the kit the right prices for my area?</summary><p>No. They are example starting points so you can see how the kit works. Rates differ a great deal between towns. You replace them with your own, and the kit shows what each one earns you.</p></details><details><summary>Is this a subscription?</summary><p>No. You pay once and the file is yours to keep and edit.</p></details><details><summary>Will it do my taxes or bookkeeping?</summary><p>No. It prices jobs and tracks what each job earned. It is a calculation tool, not accounting software, and not tax or legal advice.</p></details><details><summary>Is the calculator on this site really free?</summary><p>Yes. It runs in your browser, needs no sign-up, and nothing you type is sent anywhere. The paid kit adds an editable price list, a printable quote, a job log and monthly totals.</p></details></div></div></section>
 <script type="application/json" id="kit-data">{"services": [["Weekly visit - 1 dog", "visit", 18, 10, 0.5], ["Weekly visit - 2 dogs", "visit", 22, 12, 0.5], ["Each additional dog", "visit", 4, 3, 0], ["Twice-weekly visit", "visit", 15, 8, 0.5], ["Every-other-week visit", "visit", 30, 18, 0.75], ["One-time or first cleanup", "30 min", 45, 30, 2], ["Deodorizer treatment", "visit", 12, 5, 3], ["Large yard surcharge (over 1/4 acre)", "visit", 6, 5, 0]]}</script>
-<script src="../calc.js"></script>
 
 </main>
-<footer>
-<p>FairQuote Kits. Example prices on this site are illustrations, not market rates for your area, and nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
-</footer>
+<footer><div class="wrap">
+<p><strong style="color:#fff">FairQuote Kits</strong> makes quote calculators and pricing spreadsheets for small service trades.</p>
+<p>Example prices on this site are illustrations, not market rates for your area. Nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
+</div></footer>
+<script src="../app.js"></script>
 </body>
 </html>

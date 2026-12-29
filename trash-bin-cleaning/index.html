@@ -6,56 +6,76 @@
 <title>Trash Bin Cleaning Pricing Calculator and Guide | FairQuote Kits</title>
 <meta name="description" content="Free trash bin cleaning quote calculator. See what a job costs you, what it earns, and the lowest price that hits your profit margin.">
 <link rel="canonical" href="https://jazzibk1-server.github.io/fairquote/trash-bin-cleaning/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="../">FairQuote Kits</a><nav><a href="../junk-removal/">Junk Removal</a><a href="../holiday-light-installation/">Holiday Light Installation</a><a href="../pet-waste-removal/">Pet Waste Removal</a><a href="../trash-bin-cleaning/">Trash Bin Cleaning</a><a href="../headstone-cleaning/">Headstone Cleaning</a></nav></header>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>F</i>FairQuote Kits</a><nav aria-label="Trades"><a href="../junk-removal/">Junk Removal</a><a href="../holiday-light-installation/">Holiday Light Installation</a><a href="../pet-waste-removal/">Pet Waste Removal</a><a href="../trash-bin-cleaning/" aria-current=page>Trash Bin Cleaning</a><a href="../headstone-cleaning/">Headstone Cleaning</a></nav></div></header>
+<div class="stripe"></div>
 <main>
 
+<section class="hero trade"><div class="wrap"><div>
 <h1>How to price trash bin cleaning jobs</h1>
 <p class="lede">Bin cleaning only works as a route that follows the garbage truck. Each stop is a few minutes and a few dollars of water and fuel, so profit comes from how many bins you clean per hour on collection day.</p>
+<div class="actions"><a class="btn" href="#calculator">Use the free calculator</a><a class="btn ghost" href="#kit">See the full kit</a></div>
+</div><svg class="picto" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 42h52l-6 56H40z" fill="#ffc400" stroke="#1d2125" stroke-width="4" stroke-linejoin="round"/>
+<rect x="28" y="30" width="64" height="12" rx="3" fill="#1d2125"/><rect x="50" y="22" width="20" height="8" rx="2" fill="#1d2125"/>
+<circle cx="44" cy="100" r="8" fill="#1d2125"/><path d="M50 54v32M60 54v32M70 54v32" stroke="#1d2125" stroke-width="3"/>
+<g transform="translate(98 26)"><path class="sparkle" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#1d2125"/></g><g transform="translate(18 62) scale(.7)"><path class="sparkle" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#1d2125"/></g></svg></div></section>
 
+<section class="band" id="calculator"><div class="wrap">
 <h2>Free trash bin cleaning quote calculator</h2>
-<p>Enter quantities and your own costs. The calculator shows what the job brings in, what it costs you, and whether it clears the margin you want. The prices in the table are examples; the full kit lets you change them.</p>
-<div class="card">
-<div class="tablewrap"><table>
-<thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead>
-<tbody><tr><td>One-time clean - first bin</td><td>bin</td><td class="n">30.00</td><td class="n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: One-time clean - first bin"></td></tr><tr><td>Additional bin, same stop</td><td>bin</td><td class="n">12.00</td><td class="n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Additional bin, same stop"></td></tr><tr><td>Monthly plan visit - first bin</td><td>visit</td><td class="n">15.00</td><td class="n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Monthly plan visit - first bin"></td></tr><tr><td>Every-other-month plan visit - first bin</td><td>visit</td><td class="n">18.00</td><td class="n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Every-other-month plan visit - first bin"></td></tr><tr><td>Quarterly plan visit - first bin</td><td>visit</td><td class="n">22.00</td><td class="n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Quarterly plan visit - first bin"></td></tr><tr><td>Deodorize and sanitize add-on</td><td>bin</td><td class="n">5.00</td><td class="n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Deodorize and sanitize add-on"></td></tr><tr><td>Commercial dumpster</td><td>each</td><td class="n">95.00</td><td class="n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Commercial dumpster"></td></tr><tr><td>Dumpster pad pressure wash</td><td>each</td><td class="n">75.00</td><td class="n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Dumpster pad pressure wash"></td></tr></tbody></table></div>
-<div class="fields">
-<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="4"></label>
-<label>Crew size<input id="crew" type="number" min="1" step="1" value="1"></label>
-<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="20"></label>
-<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70"></label>
-<label>Average driving speed (mph)<input id="mph" type="number" min="1" step="any" value="30"></label>
-<label>Overhead, % of price<input id="overhead" type="number" min="0" max="90" step="any" value="15"></label>
-<label>Target profit margin, %<input id="target" type="number" min="0" max="90" step="any" value="20"></label>
-<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="25"></label>
-</div>
-<div class="result">
-<div><small>Price before tax</small><b id="r-price">0.00</b></div>
-<div><small>Your total cost</small><b id="r-cost">0.00</b></div>
-<div><small>Profit</small><b id="r-profit">0.00</b></div>
-<div><small>Margin</small><b id="r-margin">0%</b></div>
-</div>
-<p id="verdict" role="status"></p>
-</div>
+<p class="intro">Enter quantities and your own costs. You see what the job brings in, what it costs you, and whether it clears the margin you want.</p>
+<div class="calc">
+<div class="pad">
+<h3>The job</h3>
+<table><thead><tr><th>Service</th><th>Unit</th><th class="n">Example price</th><th class="n">Qty</th></tr></thead><tbody><tr><td>One-time clean - first bin</td><td>bin</td><td class="n">30.00</td><td class="q n"><input id="q0" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: One-time clean - first bin"></td></tr><tr><td>Additional bin, same stop</td><td>bin</td><td class="n">12.00</td><td class="q n"><input id="q1" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Additional bin, same stop"></td></tr><tr><td>Monthly plan visit - first bin</td><td>visit</td><td class="n">15.00</td><td class="q n"><input id="q2" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Monthly plan visit - first bin"></td></tr><tr><td>Every-other-month plan visit - first bin</td><td>visit</td><td class="n">18.00</td><td class="q n"><input id="q3" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Every-other-month plan visit - first bin"></td></tr><tr><td>Quarterly plan visit - first bin</td><td>visit</td><td class="n">22.00</td><td class="q n"><input id="q4" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Quarterly plan visit - first bin"></td></tr><tr><td>Deodorize and sanitize add-on</td><td>bin</td><td class="n">5.00</td><td class="q n"><input id="q5" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Deodorize and sanitize add-on"></td></tr><tr><td>Commercial dumpster</td><td>each</td><td class="n">95.00</td><td class="q n"><input id="q6" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Commercial dumpster"></td></tr><tr><td>Dumpster pad pressure wash</td><td>each</td><td class="n">75.00</td><td class="q n"><input id="q7" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity: Dumpster pad pressure wash"></td></tr></tbody></table>
+<h3 style="border-top:2px solid var(--ink)">Your costs</h3>
+<div class="costs">
+<label>Round-trip miles<input id="miles" type="number" min="0" step="any" value="4" ></label>
+<label>Crew size<input id="crew" type="number" min="0" step="any" value="1" step="1"></label>
+<label>Labor cost per person, per hour<input id="wage" type="number" min="0" step="any" value="20" ></label>
+<label>Vehicle cost per mile<input id="permile" type="number" min="0" step="any" value="0.70" ></label>
+<label>Average driving speed (mph)<input id="mph" type="number" min="0" step="any" value="30" ></label>
+<label>Overhead, % of price<input id="overhead" type="number" min="0" step="any" value="15" ></label>
+<label>Target profit margin, %<input id="target" type="number" min="0" step="any" value="20" ></label>
+<label>Minimum job charge<input id="minimum" type="number" min="0" step="any" value="25" ></label>
+</div></div>
+<aside class="result" aria-live="polite">
+<div class="label">Price before tax</div><div class="big" id="r-price">0.00</div>
+<dl><dt>Your total cost</dt><dd id="r-cost">0.00</dd><dt>Profit</dt><dd id="r-profit">0.00</dd><dt>Margin</dt><dd id="r-margin">0%</dd></dl>
+<span class="stamp none" id="r-stamp"></span>
+<p id="r-note"></p>
+</aside>
+</div></div></section>
 
-<h2>How to set your prices</h2>
-<p>Trash Bin Cleaning is usually priced per bin, on a plan. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
-<ol><li>Work out your cost per hour to run the rig: fuel, water, degreaser, and the loan or lease payment.</li><li>Count how many bins you really clean in an hour on a dense street and on a spread-out one.</li><li>Price plans so the monthly customer pays less per visit than the one-time customer.</li><li>Charge extra bins at the same stop at a lower rate. The drive is already paid for.</li></ol>
+<section class="band white"><div class="wrap guide">
+<div><h2>How to set your prices</h2>
+<p style="margin-top:14px">Trash Bin Cleaning is usually priced per bin, on a plan. Whatever unit you quote in, the price has to cover four things: paid time on site and on the road, materials or disposal, the vehicle, and overhead such as insurance and equipment payments. What is left is profit.</p>
+<ol><li>Work out your cost per hour to run the rig: fuel, water, degreaser, and the loan or lease payment.</li><li>Count how many bins you really clean in an hour on a dense street and on a spread-out one.</li><li>Price plans so the monthly customer pays less per visit than the one-time customer.</li><li>Charge extra bins at the same stop at a lower rate. The drive is already paid for.</li></ol></div>
+<div><h2>Mistakes that cost money</h2><ul><li>Selling one-time cleans at the plan price, with no recurring income to show for it.</li><li>Signing up scattered customers on different collection days.</li><li>Ignoring equipment payments because they are not a per-job cost. They are an hourly one.</li></ul></div>
+</div></section>
 
-<h2>Mistakes that cost money</h2>
-<ul><li>Selling one-time cleans at the plan price, with no recurring income to show for it.</li><li>Signing up scattered customers on different collection days.</li><li>Ignoring equipment payments because they are not a per-job cost. They are an hourly one.</li></ul>
+<section class="band dark" id="kit"><div class="wrap">
+<h2>The calculator, as a spreadsheet you own</h2>
+<p class="intro">These are screenshots of the actual file. Yellow cells are yours to fill in; the rest calculates itself.</p>
+<div class="viewer"><div class="tabs" role="tablist" aria-label="Sheets in the kit"><button type="button" role="tab" aria-selected="true" data-src="../img/trash-bin-cleaning-quote.webp" data-alt="Trash Bin Cleaning kit, Quote sheet">Quote<small>Customer total, with your profit check underneath</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/trash-bin-cleaning-pricebook.webp" data-alt="Trash Bin Cleaning kit, Price Book sheet">Price Book<small>Your services, with the margin on each</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/trash-bin-cleaning-joblog.webp" data-alt="Trash Bin Cleaning kit, Job Log sheet">Job Log<small>Real hours and costs for finished jobs</small></button><button type="button" role="tab" aria-selected="false" data-src="../img/trash-bin-cleaning-summary.webp" data-alt="Trash Bin Cleaning kit, Summary sheet">Summary<small>Revenue, profit and unpaid invoices by month</small></button></div><div class="shot"><img src="../img/trash-bin-cleaning-quote.webp" alt="Trash Bin Cleaning kit, Quote sheet" width="942" height="768" loading="lazy"></div></div>
+<div class="buy"><div>
+<h3>Trash Bin Cleaning Pricing Kit</h3>
+<ul><li>Quote calculator with a profit check on every job</li><li>Price book with 20 service slots</li>
+<li>Job log and monthly summary</li><li>Excel and Google Sheets, pay once</li></ul></div>
+<div><div class="price">$19</div><p class="soon">The download is being set up. Use the free calculator above in the meantime.</p></div></div>
+</div></section>
 
-<h2>The Trash Bin Cleaning Pricing Kit</h2>
-<p>The kit is the calculator above as a spreadsheet you own. It adds an editable price book with a margin check on every service, a printable customer quote, a job log for real hours and costs, and a monthly summary of revenue, profit and unpaid invoices.</p>
-<p class="note">The downloadable kit is being prepared and will be linked here.</p>
+<section class="band white"><div class="wrap"><h2>Questions</h2><div style="margin-top:26px"><details><summary>What do I need to use a kit?</summary><p>Microsoft Excel or a free Google account. The file has no macros, so it opens without security warnings, and it works in Google Sheets after you upload it to Drive.</p></details><details><summary>Are the prices in the kit the right prices for my area?</summary><p>No. They are example starting points so you can see how the kit works. Rates differ a great deal between towns. You replace them with your own, and the kit shows what each one earns you.</p></details><details><summary>Is this a subscription?</summary><p>No. You pay once and the file is yours to keep and edit.</p></details><details><summary>Will it do my taxes or bookkeeping?</summary><p>No. It prices jobs and tracks what each job earned. It is a calculation tool, not accounting software, and not tax or legal advice.</p></details><details><summary>Is the calculator on this site really free?</summary><p>Yes. It runs in your browser, needs no sign-up, and nothing you type is sent anywhere. The paid kit adds an editable price list, a printable quote, a job log and monthly totals.</p></details></div></div></section>
 <script type="application/json" id="kit-data">{"services": [["One-time clean - first bin", "bin", 30, 6, 1.5], ["Additional bin, same stop", "bin", 12, 4, 1.0], ["Monthly plan visit - first bin", "visit", 15, 5, 1.5], ["Every-other-month plan visit - first bin", "visit", 18, 5, 1.5], ["Quarterly plan visit - first bin", "visit", 22, 6, 1.5], ["Deodorize and sanitize add-on", "bin", 5, 1, 1.0], ["Commercial dumpster", "each", 95, 30, 6], ["Dumpster pad pressure wash", "each", 75, 30, 4]]}</script>
-<script src="../calc.js"></script>
 
 </main>
-<footer>
-<p>FairQuote Kits. Example prices on this site are illustrations, not market rates for your area, and nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
-</footer>
+<footer><div class="wrap">
+<p><strong style="color:#fff">FairQuote Kits</strong> makes quote calculators and pricing spreadsheets for small service trades.</p>
+<p>Example prices on this site are illustrations, not market rates for your area. Nothing here is financial, tax or legal advice. Check your own costs and local rules before quoting.</p>
+</div></footer>
+<script src="../app.js"></script>
 </body>
 </html>
